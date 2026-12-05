@@ -113,18 +113,34 @@ base:
           volumeMounts:
             - name: config
               mountPath: /config
-            - name: downloads
-              mountPath: /downloads
+            - name: media-server
+              mountPath: /data
+              subPath: media-server
       volumes:
         - name: config
           persistentVolumeClaim:
             claimName: qbittorrent-config
-        - name: downloads
+        - name: media-server
           persistentVolumeClaim:
-            claimName: qbittorrent-downloads
+            claimName: qbittorrent-media-server
         - name: gluetun-config
           persistentVolumeClaim:
             claimName: qbittorrent-gluetun-config
+
+  pvs:
+    - name: media-server
+      size: 17Ti
+      volumeMode: Filesystem
+      accessModes:
+        - ReadWriteMany
+      storageClassName: ""
+      mountOptions:
+        - nfsvers=4.2
+        - nconnect=4
+        - noatime
+      nfs:
+        server: truenas.home.albertv.dev
+        path: /mnt/hdd-1/k8s-nfs
 
   pvcs:
     - name: config
@@ -133,12 +149,12 @@ base:
       size: 10Gi
       storageClassName: nfs-ssd-1
       folder: media-server/qbittorrent/config
-    - name: downloads
+    - name: media-server
       accessModes:
-        - ReadWriteOnce
-      size: 400Gi
-      storageClassName: nfs-hdd-1
-      folder: media-server/downloads
+        - ReadWriteMany
+      storageClassName: ""
+      volumeName: qbittorrent-media-server
+      size: 17Ti
     - name: gluetun-config
       accessModes:
         - ReadWriteOnce
