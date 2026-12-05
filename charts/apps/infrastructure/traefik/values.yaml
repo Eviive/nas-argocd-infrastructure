@@ -11,14 +11,14 @@ base:
               containerPort: 80
           readinessProbe:
             httpGet:
-              path: /
+              path: /ping
               port: http
             periodSeconds: 5
             timeoutSeconds: 1
             failureThreshold: 2
           livenessProbe:
             httpGet:
-              path: /
+              path: /ping
               port: http
             initialDelaySeconds: 3
             periodSeconds: 15
