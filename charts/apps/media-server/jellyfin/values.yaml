@@ -32,20 +32,31 @@ base:
           volumeMounts:
             - name: config
               mountPath: /config
-            - name: shows
-              mountPath: /data/shows
-            - name: movies
-              mountPath: /data/movies
+            - name: media-server
+              mountPath: /data
+              subPath: media-server
       volumes:
         - name: config
           persistentVolumeClaim:
             claimName: jellyfin-config
-        - name: shows
+        - name: media-server
           persistentVolumeClaim:
-            claimName: jellyfin-shows
-        - name: movies
-          persistentVolumeClaim:
-            claimName: jellyfin-movies
+            claimName: jellyfin-media-server
+
+  pvs:
+    - name: media-server
+      size: 17Ti
+      volumeMode: Filesystem
+      accessModes:
+        - ReadWriteMany
+      storageClassName: ""
+      mountOptions:
+        - nfsvers=4.2
+        - nconnect=4
+        - noatime
+      nfs:
+        server: truenas.home.albertv.dev
+        path: /mnt/hdd-1/k8s-nfs
 
   pvcs:
     - name: config
@@ -54,18 +65,12 @@ base:
       size: 10Gi
       storageClassName: nfs-ssd-1
       folder: media-server/jellyfin/config
-    - name: shows
+    - name: media-server
       accessModes:
-        - ReadWriteOnce
-      size: 200Gi
-      storageClassName: nfs-hdd-1
-      folder: media-server/shows
-    - name: movies
-      accessModes:
-        - ReadWriteOnce
-      size: 200Gi
-      storageClassName: nfs-hdd-1
-      folder: media-server/movies
+        - ReadWriteMany
+      storageClassName: ""
+      volumeName: jellyfin-media-server
+      size: 17Ti
 
   services:
     - ports:
