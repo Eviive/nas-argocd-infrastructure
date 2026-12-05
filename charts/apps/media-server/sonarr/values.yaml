@@ -16,6 +16,9 @@ base:
           volumeMounts:
             - name: config
               mountPath: /config
+            - name: media-server
+              mountPath: /data
+              subPath: media-server
             - name: shows
               mountPath: /tv
             - name: downloads
@@ -24,12 +27,30 @@ base:
         - name: config
           persistentVolumeClaim:
             claimName: sonarr-config
+        - name: media-server
+          persistentVolumeClaim:
+            claimName: sonarr-media-server
         - name: shows
           persistentVolumeClaim:
             claimName: sonarr-shows
         - name: downloads
           persistentVolumeClaim:
             claimName: sonarr-downloads
+
+  pvs:
+    - name: media-server
+      size: 17Ti
+      volumeMode: Filesystem
+      accessModes:
+        - ReadWriteMany
+      storageClassName: ""
+      mountOptions:
+        - nfsvers=4.2
+        - nconnect=4
+        - noatime
+      nfs:
+        server: truenas.home.albertv.dev
+        path: /mnt/hdd-1/k8s-nfs
 
   pvcs:
     - name: config
@@ -38,6 +59,12 @@ base:
       size: 10Gi
       storageClassName: nfs-ssd-1
       folder: media-server/sonarr/config
+    - name: media-server
+      accessModes:
+        - ReadWriteMany
+      storageClassName: ""
+      volumeName: sonarr-media-server
+      size: 17Ti
     - name: shows
       accessModes:
         - ReadWriteOnce

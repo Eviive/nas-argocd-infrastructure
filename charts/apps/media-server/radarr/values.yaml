@@ -16,6 +16,9 @@ base:
           volumeMounts:
             - name: config
               mountPath: /config
+            - name: media-server
+              mountPath: /data
+              subPath: media-server
             - name: movies
               mountPath: /movies
             - name: downloads
@@ -24,12 +27,30 @@ base:
         - name: config
           persistentVolumeClaim:
             claimName: radarr-config
+        - name: media-server
+          persistentVolumeClaim:
+            claimName: radarr-media-server
         - name: movies
           persistentVolumeClaim:
             claimName: radarr-movies
         - name: downloads
           persistentVolumeClaim:
             claimName: radarr-downloads
+
+  pvs:
+    - name: media-server
+      size: 17Ti
+      volumeMode: Filesystem
+      accessModes:
+        - ReadWriteMany
+      storageClassName: ""
+      mountOptions:
+        - nfsvers=4.2
+        - nconnect=4
+        - noatime
+      nfs:
+        server: truenas.home.albertv.dev
+        path: /mnt/hdd-1/k8s-nfs
 
   pvcs:
     - name: config
@@ -38,6 +59,12 @@ base:
       size: 10Gi
       storageClassName: nfs-ssd-1
       folder: media-server/radarr/config
+    - name: media-server
+      accessModes:
+        - ReadWriteMany
+      storageClassName: ""
+      volumeName: radarr-media-server
+      size: 17Ti
     - name: movies
       accessModes:
         - ReadWriteOnce
