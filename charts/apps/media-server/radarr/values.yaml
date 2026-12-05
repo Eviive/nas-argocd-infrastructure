@@ -19,10 +19,6 @@ base:
             - name: media-server
               mountPath: /data
               subPath: media-server
-            - name: movies
-              mountPath: /movies
-            - name: downloads
-              mountPath: /downloads
       volumes:
         - name: config
           persistentVolumeClaim:
@@ -30,12 +26,6 @@ base:
         - name: media-server
           persistentVolumeClaim:
             claimName: radarr-media-server
-        - name: movies
-          persistentVolumeClaim:
-            claimName: radarr-movies
-        - name: downloads
-          persistentVolumeClaim:
-            claimName: radarr-downloads
 
   pvs:
     - name: media-server
@@ -65,18 +55,6 @@ base:
       storageClassName: ""
       volumeName: radarr-media-server
       size: 17Ti
-    - name: movies
-      accessModes:
-        - ReadWriteOnce
-      size: 200Gi
-      storageClassName: nfs-hdd-1
-      folder: media-server/movies
-    - name: downloads
-      accessModes:
-        - ReadWriteOnce
-      size: 400Gi
-      storageClassName: nfs-hdd-1
-      folder: media-server/downloads
 
   services:
     - ports:

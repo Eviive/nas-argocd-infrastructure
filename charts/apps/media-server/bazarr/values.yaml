@@ -40,10 +40,6 @@ base:
             - name: media-server
               mountPath: /data
               subPath: media-server
-            - name: shows
-              mountPath: /tv
-            - name: movies
-              mountPath: /movies
       volumes:
         - name: config
           persistentVolumeClaim:
@@ -51,12 +47,6 @@ base:
         - name: media-server
           persistentVolumeClaim:
             claimName: bazarr-media-server
-        - name: shows
-          persistentVolumeClaim:
-            claimName: bazarr-shows
-        - name: movies
-          persistentVolumeClaim:
-            claimName: bazarr-movies
 
   pvs:
     - name: media-server
@@ -86,18 +76,6 @@ base:
       storageClassName: ""
       volumeName: bazarr-media-server
       size: 17Ti
-    - name: shows
-      accessModes:
-        - ReadWriteOnce
-      size: 200Gi
-      storageClassName: nfs-hdd-1
-      folder: media-server/shows
-    - name: movies
-      accessModes:
-        - ReadWriteOnce
-      size: 200Gi
-      storageClassName: nfs-hdd-1
-      folder: media-server/movies
 
   services:
     - ports:

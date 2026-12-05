@@ -19,10 +19,6 @@ base:
             - name: media-server
               mountPath: /data
               subPath: media-server
-            - name: shows
-              mountPath: /tv
-            - name: downloads
-              mountPath: /downloads
       volumes:
         - name: config
           persistentVolumeClaim:
@@ -30,12 +26,6 @@ base:
         - name: media-server
           persistentVolumeClaim:
             claimName: sonarr-media-server
-        - name: shows
-          persistentVolumeClaim:
-            claimName: sonarr-shows
-        - name: downloads
-          persistentVolumeClaim:
-            claimName: sonarr-downloads
 
   pvs:
     - name: media-server
@@ -65,18 +55,6 @@ base:
       storageClassName: ""
       volumeName: sonarr-media-server
       size: 17Ti
-    - name: shows
-      accessModes:
-        - ReadWriteOnce
-      size: 200Gi
-      storageClassName: nfs-hdd-1
-      folder: media-server/shows
-    - name: downloads
-      accessModes:
-        - ReadWriteOnce
-      size: 400Gi
-      storageClassName: nfs-hdd-1
-      folder: media-server/downloads
 
   services:
     - ports:
