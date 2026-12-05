@@ -139,7 +139,7 @@ base:
           - name: trackers
             image:
               repository: bash
-              tag: 5.3.20@sha256:32af9f1af22a6a8575d2934eb6c62ea8a8ab62c8026bd33aa554b2510c466f2c
+              tag: 5.3.20@sha256:7735d3c2e575aa30afc281d80934d6ad89e55920de2d70094c8a6d92197f11d4
             command:
               - bash
             args:
