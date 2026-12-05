@@ -2,10 +2,16 @@ base:
   pvcs:
     - name: library
       accessModes:
+        - ReadWriteMany
+      storageClassName: truenas-nfs-hdd-2
+      size: 400Gi
+    - name: old-library
+      accessModes:
         - ReadWriteOnce
       size: 200Gi
       storageClassName: nfs-hdd-2
       folder: immich/library
+
   ingressRoutes:
     - external: true
       routes:
@@ -47,7 +53,7 @@ immich:
   immich:
     persistence:
       library:
-        existingClaim: immich-library
+        existingClaim: immich-old-library
   machine-learning:
     persistence:
       cache:
