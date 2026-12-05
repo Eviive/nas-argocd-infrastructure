@@ -5,12 +5,6 @@ base:
         - ReadWriteMany
       storageClassName: truenas-nfs-hdd-2
       size: 400Gi
-    - name: old-library
-      accessModes:
-        - ReadWriteOnce
-      size: 200Gi
-      storageClassName: nfs-hdd-2
-      folder: immich/library
 
   ingressRoutes:
     - external: true
@@ -53,7 +47,7 @@ immich:
   immich:
     persistence:
       library:
-        existingClaim: immich-old-library
+        existingClaim: immich-library
   machine-learning:
     persistence:
       cache:
