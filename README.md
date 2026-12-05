@@ -28,6 +28,7 @@ This repository contains the configuration for the infrastructure supporting my 
 | Prometheus Operator CRDs | Helm     |
 | Traefik                  | Helm     |
 | Redis                    | Helm     |
+| TrueNAS CSI              | Helm     |
 
 ### Media Server
 

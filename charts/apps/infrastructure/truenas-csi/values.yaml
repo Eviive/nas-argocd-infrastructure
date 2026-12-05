@@ -1,0 +1,5 @@
+truenas-csi:
+  truenas:
+    url: wss://truenas.home.albertv.dev
+    defaultPool: ssd-1
+    existingSecret: truenas-csi
