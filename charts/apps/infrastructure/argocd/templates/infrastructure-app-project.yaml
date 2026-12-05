@@ -75,3 +75,5 @@ spec:
       kind: IngressClass
     - group: cert-manager.io
       kind: ClusterIssuer
+    - group: storage.k8s.io
+      kind: CSIDriver
