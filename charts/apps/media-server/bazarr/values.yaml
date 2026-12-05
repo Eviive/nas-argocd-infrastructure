@@ -84,7 +84,7 @@ base:
       accessModes:
         - ReadWriteMany
       storageClassName: ""
-      volumeName: media-server
+      volumeName: bazarr-media-server
       size: 17Ti
     - name: shows
       accessModes:
