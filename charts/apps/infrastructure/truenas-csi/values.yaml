@@ -4,7 +4,7 @@ truenas-csi:
     defaultPool: ssd-1
     existingSecret: truenas-csi
   storageClasses:
-    - name: truenas-nfs-ssd-1
+    - name: truenas-iscsi-ssd-1
       reclaimPolicy: Retain
       mountOptions:
         - noatime
