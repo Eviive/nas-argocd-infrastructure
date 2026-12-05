@@ -20,6 +20,9 @@ spec:
       labels:
         {{- include "base.labels" (dict "context" $ "component" .name) | nindent 8 }}
     spec:
+      {{- with .terminationGracePeriodSeconds }}
+      terminationGracePeriodSeconds: {{ . }}
+      {{- end }}
       {{- with .securityContext }}
       securityContext:
         {{- toYaml . | nindent 8 }}

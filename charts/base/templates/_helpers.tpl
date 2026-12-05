@@ -38,12 +38,16 @@ Create component name and version as used by the chart label.
   ports:
     {{- toYaml . | nindent 4 }}
   {{- end }}
-  {{- with .container.livenessProbe }}
-  livenessProbe:
+  {{- with .container.startupProbe }}
+  startupProbe:
     {{- toYaml . | nindent 4 }}
   {{- end }}
   {{- with .container.readinessProbe }}
   readinessProbe:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with .container.livenessProbe }}
+  livenessProbe:
     {{- toYaml . | nindent 4 }}
   {{- end }}
   {{- with .container.securityContext }}

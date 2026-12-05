@@ -2,6 +2,7 @@ base:
   deployments:
     - strategy:
         type: Recreate
+      terminationGracePeriodSeconds: 60
       initContainers:
         - name: gluetun
           image:
@@ -39,6 +40,30 @@ base:
               value: "on"
             - name: VPN_PORT_FORWARDING_UP_COMMAND
               value: /bin/sh -c 'wget -O- --retry-connrefused --post-data "json={\"listen_port\":{{PORTS}}}" http://localhost:8080/api/v2/app/setPreferences 2>&1'
+          startupProbe:
+            exec:
+              command:
+                - /gluetun-entrypoint
+                - healthcheck
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 12
+          readinessProbe:
+            exec:
+              command:
+                - /gluetun-entrypoint
+                - healthcheck
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command:
+                - /gluetun-entrypoint
+                - healthcheck
+            periodSeconds: 20
+            timeoutSeconds: 10
+            failureThreshold: 6 # 120s window lets Gluetun auto-heal transient VPN drops
           securityContext:
             capabilities:
               add:
@@ -59,17 +84,27 @@ base:
           ports:
             - name: http
               containerPort: 8080
-          livenessProbe:
-            tcpSocket:
+          startupProbe:
+            httpGet:
+              path: /
               port: http
-            initialDelaySeconds: 5
-            timeoutSeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 24
           readinessProbe:
-            tcpSocket:
+            httpGet:
+              path: /
               port: http
-            initialDelaySeconds: 2
             periodSeconds: 10
-            timeoutSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 4
           resources:
             limits:
               memory: "2Gi"
