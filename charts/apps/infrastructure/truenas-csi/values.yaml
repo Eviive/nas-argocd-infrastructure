@@ -3,3 +3,29 @@ truenas-csi:
     url: wss://truenas.home.albertv.dev
     defaultPool: ssd-1
     existingSecret: truenas-csi
+  storageClasses:
+    - name: truenas-nfs-ssd-1
+      reclaimPolicy: Retain
+      mountOptions:
+        - noatime
+      parameters:
+        protocol: iscsi
+        pool: ssd-1
+        datasetPath: k8s/volumes
+        fsType: ext4
+        volblocksize: 16K
+        compression: lz4
+        sparse: true
+    - name: truenas-nfs-hdd-2
+      reclaimPolicy: Retain
+      mountOptions:
+        - nfsvers=4.2
+        - nconnect=4
+        - noatime
+      parameters:
+        protocol: nfs
+        pool: hdd-2
+        datasetPath: k8s/volumes
+        recordsize: 256K
+        compression: "off"
+        atime: "off"
