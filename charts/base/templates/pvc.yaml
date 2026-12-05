@@ -6,13 +6,18 @@ metadata:
   name: {{ include "base.component-fullname" (dict "context" $ "component" .name) }}
   labels:
     {{- include "base.labels" (dict "context" $ "component" .name) | nindent 4 }}
+  {{- with .folder }}
   annotations:
-    folder: {{ .folder }}
+    folder: {{ . }}
+  {{- end }}
 spec:
   accessModes:
     {{- toYaml .accessModes | nindent 4 }}
+  storageClassName: {{ .storageClassName | quote }}
+  {{- with .volumeName }}
+  volumeName: {{ . }}
+  {{- end }}
   resources:
     requests:
       storage: {{ .size }}
-  storageClassName: {{ .storageClassName }}
 {{- end -}}

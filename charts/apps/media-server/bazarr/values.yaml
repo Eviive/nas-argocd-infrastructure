@@ -37,6 +37,9 @@ base:
           volumeMounts:
             - name: config
               mountPath: /config
+            - name: media-server
+              mountPath: /data
+              subPath: media-server
             - name: shows
               mountPath: /tv
             - name: movies
@@ -45,12 +48,30 @@ base:
         - name: config
           persistentVolumeClaim:
             claimName: bazarr-config
+        - name: media-server
+          persistentVolumeClaim:
+            claimName: bazarr-media-server
         - name: shows
           persistentVolumeClaim:
             claimName: bazarr-shows
         - name: movies
           persistentVolumeClaim:
             claimName: bazarr-movies
+
+  pvs:
+    - name: media-server
+      size: 17Ti
+      volumeMode: Filesystem
+      accessModes:
+        - ReadWriteMany
+      storageClassName: ""
+      mountOptions:
+        - nfsvers=4.2
+        - nconnect=4
+        - noatime
+      nfs:
+        server: truenas.home.albertv.dev
+        path: /mnt/hdd-1/k8s-nfs
 
   pvcs:
     - name: config
@@ -59,6 +80,12 @@ base:
       size: 10Gi
       storageClassName: nfs-ssd-1
       folder: media-server/bazarr/config
+    - name: media-server
+      accessModes:
+        - ReadWriteMany
+      storageClassName: ""
+      volumeName: media-server
+      size: 17Ti
     - name: shows
       accessModes:
         - ReadWriteOnce

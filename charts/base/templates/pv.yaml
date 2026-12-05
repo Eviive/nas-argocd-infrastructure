@@ -1,0 +1,27 @@
+{{- range .Values.pvs }}
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: {{ include "base.component-fullname" (dict "context" $ "component" .name) }}
+  labels:
+    {{- include "base.labels" (dict "context" $ "component" .name) | nindent 4 }}
+spec:
+  capacity:
+    storage: {{ .size }}
+  {{- with .volumeMode }}
+  volumeMode: {{ . }}
+  {{- end }}
+  accessModes:
+    {{- toYaml .accessModes | nindent 4 }}
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: {{ .storageClassName | quote }}
+  {{- with .mountOptions }}
+  mountOptions:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with .nfs }}
+  nfs:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+{{- end -}}
