@@ -57,7 +57,7 @@ nextcloud:
       folder: nextcloud/main
     nextcloudData:
       enabled: true
-      storageClass: truenas-nfs-hdd-2
+      storageClass: truenas-nfs-hdd-2-documents
       accessMode: ReadWriteMany
       size: 200Gi
   startupProbe:

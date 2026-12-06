@@ -3,7 +3,7 @@ base:
     - name: library
       accessModes:
         - ReadWriteMany
-      storageClassName: truenas-nfs-hdd-2
+      storageClassName: truenas-nfs-hdd-2-media
       size: 400Gi
 
   ingressRoutes:

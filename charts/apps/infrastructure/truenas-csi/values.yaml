@@ -16,7 +16,7 @@ truenas-csi:
         volblocksize: 16K
         compression: lz4
         sparse: true
-    - name: truenas-nfs-hdd-2
+    - name: truenas-nfs-hdd-2-media
       reclaimPolicy: Retain
       mountOptions:
         - nfsvers=4.2
@@ -26,6 +26,19 @@ truenas-csi:
         protocol: nfs
         pool: hdd-2
         datasetPath: k8s/volumes
-        recordsize: 256K
+        recordsize: 1M
         compression: "off"
+        atime: "off"
+    - name: truenas-nfs-hdd-2-documents
+      reclaimPolicy: Retain
+      mountOptions:
+        - nfsvers=4.2
+        - nconnect=4
+        - noatime
+      parameters:
+        protocol: nfs
+        pool: hdd-2
+        datasetPath: k8s/volumes
+        recordsize: 512K
+        compression: lz4
         atime: "off"
