@@ -8,6 +8,14 @@ base:
       dnsNames:
         - nextcloud.home.albertv.dev
 
+  pvcs:
+    - name: old-nextcloud
+      accessModes:
+        - ReadWriteOnce
+      size: 5Gi
+      storageClassName: nfs-ssd-1
+      folder: nextcloud/main
+
 nextcloud:
   nextcloud:
     host: nextcloud.home.albertv.dev
@@ -52,9 +60,7 @@ nextcloud:
       secretName: nextcloud
   persistence:
     enabled: true
-    storageClass: nfs-ssd-1
-    annotations:
-      folder: nextcloud/main
+    storageClass: truenas-iscsi-ssd-1
     nextcloudData:
       enabled: true
       storageClass: truenas-nfs-hdd-2-documents

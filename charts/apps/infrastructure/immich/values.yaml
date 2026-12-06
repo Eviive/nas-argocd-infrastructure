@@ -5,6 +5,12 @@ base:
         - ReadWriteMany
       storageClassName: truenas-nfs-hdd-2-media
       size: 400Gi
+    - name: old-machine-learning
+      accessModes:
+        - ReadWriteOnce
+      size: 10Gi
+      storageClassName: nfs-ssd-1
+      folder: immich/machine-learning
 
   ingressRoutes:
     - external: true
@@ -52,11 +58,9 @@ immich:
     persistence:
       cache:
         type: persistentVolumeClaim
-        annotations:
-          folder: immich/machine-learning
         size: 10Gi
         accessMode: ReadWriteOnce
-        storageClass: nfs-ssd-1
+        storageClass: truenas-iscsi-ssd-1
 
 cluster:
   databases:

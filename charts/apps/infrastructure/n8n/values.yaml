@@ -15,6 +15,14 @@ base:
       files:
         auth.js: assets/hooks/auth.js
 
+  pvcs:
+    - name: old-main-persistence
+      accessModes:
+        - ReadWriteOnce
+      size: 8Gi
+      storageClassName: nfs-ssd-1
+      folder: n8n
+
 n8n:
   db:
     type: postgresdb
@@ -26,9 +34,7 @@ n8n:
   main:
     persistence:
       enabled: true
-      storageClass: nfs-ssd-1
-      annotations:
-        folder: n8n
+      storageClass: truenas-iscsi-ssd-1
     extraEnvVars:
       N8N_FORWARD_AUTH_HEADER: X-authentik-email
       EXTERNAL_HOOK_FILES: /home/node/hooks/auth.js
