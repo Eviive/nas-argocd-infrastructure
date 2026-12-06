@@ -62,14 +62,6 @@ base:
       imagePullSecrets:
         - name: projects-image-pull-secret
 
-  pvcs:
-    - name: old-cluster-1
-      accessModes:
-        - ReadWriteOnce
-      size: 8Gi
-      storageClassName: nfs-ssd-1
-      folder: projects/api/cnpg
-
   services:
     - name: webapp
       ports:
