@@ -1,4 +1,4 @@
 {
   "name": "jellyfin",
-  "autoSync": "true"
+  "autoSync": "false"
 }

@@ -1,4 +1,4 @@
 {
   "name": "jackett",
-  "autoSync": "true"
+  "autoSync": "false"
 }

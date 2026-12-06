@@ -1,4 +1,4 @@
 {
   "name": "qbittorrent",
-  "autoSync": "true"
+  "autoSync": "false"
 }

@@ -1,4 +1,4 @@
 {
   "name": "radarr",
-  "autoSync": "true"
+  "autoSync": "false"
 }

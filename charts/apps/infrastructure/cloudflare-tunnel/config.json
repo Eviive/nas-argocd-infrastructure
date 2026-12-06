@@ -1,4 +1,4 @@
 {
   "name": "cloudflare-tunnel",
-  "autoSync": "true"
+  "autoSync": "false"
 }
