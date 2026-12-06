@@ -1,11 +1,5 @@
 base:
   pvcs:
-    - name: old-assets
-      accessModes:
-        - ReadWriteOnce
-      size: 5Gi
-      storageClassName: nfs-ssd-1
-      folder: authentik/assets
     - name: assets
       accessModes:
         - ReadWriteOnce

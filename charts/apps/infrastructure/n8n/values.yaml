@@ -15,14 +15,6 @@ base:
       files:
         auth.js: assets/hooks/auth.js
 
-  pvcs:
-    - name: old-main-persistence
-      accessModes:
-        - ReadWriteOnce
-      size: 8Gi
-      storageClassName: nfs-ssd-1
-      folder: n8n
-
 n8n:
   db:
     type: postgresdb

@@ -1,13 +1,3 @@
-# TODO: remove from Chart.yaml
-base:
-  pvcs:
-    - name: old-data-redis-master-0
-      accessModes:
-        - ReadWriteOnce
-      size: 8Gi
-      storageClassName: nfs-ssd-1
-      folder: redis/master
-
 redis:
   architecture: standalone
 

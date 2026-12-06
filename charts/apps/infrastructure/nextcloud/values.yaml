@@ -8,14 +8,6 @@ base:
       dnsNames:
         - nextcloud.home.albertv.dev
 
-  pvcs:
-    - name: old-nextcloud
-      accessModes:
-        - ReadWriteOnce
-      size: 5Gi
-      storageClassName: nfs-ssd-1
-      folder: nextcloud/main
-
 nextcloud:
   nextcloud:
     host: nextcloud.home.albertv.dev
