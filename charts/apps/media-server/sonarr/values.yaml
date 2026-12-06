@@ -22,7 +22,7 @@ base:
       volumes:
         - name: config
           persistentVolumeClaim:
-            claimName: sonarr-old-config
+            claimName: sonarr-config
         - name: media-server
           persistentVolumeClaim:
             claimName: sonarr-media-server
@@ -43,12 +43,6 @@ base:
         path: /mnt/hdd-1/k8s-nfs
 
   pvcs:
-    - name: old-config
-      accessModes:
-        - ReadWriteOnce
-      size: 10Gi
-      storageClassName: nfs-ssd-1
-      folder: media-server/sonarr/config
     - name: config
       accessModes:
         - ReadWriteOnce
