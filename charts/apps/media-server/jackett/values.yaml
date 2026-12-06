@@ -113,23 +113,11 @@ base:
             claimName: jackett-gluetun-config
 
   pvcs:
-    - name: old-config
-      accessModes:
-        - ReadWriteOnce
-      size: 10Gi
-      storageClassName: nfs-ssd-1
-      folder: media-server/jackett/config
     - name: config
       accessModes:
         - ReadWriteOnce
       size: 1Gi
       storageClassName: truenas-iscsi-ssd-1
-    - name: gluetun-old-config
-      accessModes:
-        - ReadWriteOnce
-      size: 10Gi
-      storageClassName: nfs-ssd-1
-      folder: media-server/jackett-gluetun/config
     - name: gluetun-config
       accessModes:
         - ReadWriteOnce

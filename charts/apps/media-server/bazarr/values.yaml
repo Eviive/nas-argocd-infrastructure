@@ -64,12 +64,6 @@ base:
         path: /mnt/hdd-1/k8s-nfs
 
   pvcs:
-    - name: old-config
-      accessModes:
-        - ReadWriteOnce
-      size: 10Gi
-      storageClassName: nfs-ssd-1
-      folder: media-server/bazarr/config
     - name: config
       accessModes:
         - ReadWriteOnce

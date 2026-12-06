@@ -38,12 +38,6 @@ base:
             claimName: jellyseerr-config
 
   pvcs:
-    - name: old-config
-      accessModes:
-        - ReadWriteOnce
-      size: 10Gi
-      storageClassName: nfs-ssd-1
-      folder: media-server/jellyseerr/config
     - name: config
       accessModes:
         - ReadWriteOnce
