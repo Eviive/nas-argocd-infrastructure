@@ -143,24 +143,34 @@ base:
         path: /mnt/hdd-1/k8s-nfs
 
   pvcs:
-    - name: config
+    - name: old-config
       accessModes:
         - ReadWriteOnce
       size: 10Gi
       storageClassName: nfs-ssd-1
       folder: media-server/qbittorrent/config
+    - name: config
+      accessModes:
+        - ReadWriteOnce
+      size: 1Gi
+      storageClassName: truenas-iscsi-ssd-1
     - name: media-server
       accessModes:
         - ReadWriteMany
       storageClassName: ""
       volumeName: qbittorrent-media-server
       size: 17Ti
-    - name: gluetun-config
+    - name: gluetun-old-config
       accessModes:
         - ReadWriteOnce
       size: 10Gi
       storageClassName: nfs-ssd-1
       folder: media-server/qbittorrent-gluetun/config
+    - name: gluetun-config
+      accessModes:
+        - ReadWriteOnce
+      size: 1Gi
+      storageClassName: truenas-iscsi-ssd-1
 
   services:
     - ports:

@@ -38,12 +38,17 @@ base:
             claimName: jellyseerr-config
 
   pvcs:
-    - name: config
+    - name: old-config
       accessModes:
         - ReadWriteOnce
       size: 10Gi
       storageClassName: nfs-ssd-1
       folder: media-server/jellyseerr/config
+    - name: config
+      accessModes:
+        - ReadWriteOnce
+      size: 1Gi
+      storageClassName: truenas-iscsi-ssd-1
 
   services:
     - ports:

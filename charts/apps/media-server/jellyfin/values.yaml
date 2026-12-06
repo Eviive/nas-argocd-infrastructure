@@ -59,12 +59,17 @@ base:
         path: /mnt/hdd-1/k8s-nfs
 
   pvcs:
-    - name: config
+    - name: old-config
       accessModes:
         - ReadWriteOnce
       size: 10Gi
       storageClassName: nfs-ssd-1
       folder: media-server/jellyfin/config
+    - name: config
+      accessModes:
+        - ReadWriteOnce
+      size: 20Gi
+      storageClassName: truenas-iscsi-ssd-1
     - name: media-server
       accessModes:
         - ReadWriteMany
