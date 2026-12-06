@@ -34,13 +34,6 @@ base:
               port: http
             initialDelaySeconds: 2
             periodSeconds: 5
-          volumeMounts:
-            - name: logs
-              mountPath: /workspace/logs
-      volumes:
-        - name: logs
-          persistentVolumeClaim:
-            claimName: projects-api-logs
       imagePullSecrets:
         - name: projects-image-pull-secret
     - name: bff
@@ -66,29 +59,16 @@ base:
               port: http
             initialDelaySeconds: 2
             periodSeconds: 5
-          volumeMounts:
-            - name: logs
-              mountPath: /workspace/logs
-      volumes:
-        - name: logs
-          persistentVolumeClaim:
-            claimName: projects-bff-logs
       imagePullSecrets:
         - name: projects-image-pull-secret
 
   pvcs:
-    - name: api-logs
+    - name: old-cluster-1
       accessModes:
         - ReadWriteOnce
-      size: 500Mi
+      size: 8Gi
       storageClassName: nfs-ssd-1
-      folder: projects/api/logs
-    - name: bff-logs
-      accessModes:
-        - ReadWriteOnce
-      size: 500Mi
-      storageClassName: nfs-ssd-1
-      folder: projects/bff/logs
+      folder: projects/api/cnpg
 
   services:
     - name: webapp
@@ -134,6 +114,4 @@ cluster:
       secret:
         name: projects-api-cnpg
     storage:
-      storageClass: nfs-ssd-1
-    annotations:
-      folder: projects/api/cnpg
+      storageClass: truenas-iscsi-ssd-1
