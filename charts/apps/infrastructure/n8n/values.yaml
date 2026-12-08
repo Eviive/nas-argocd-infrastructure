@@ -15,6 +15,14 @@ base:
       files:
         auth.js: assets/hooks/auth.js
 
+  pvcs:
+    - name: old
+      accessModes:
+        - ReadWriteOnce
+      size: 10Gi
+      storageClassName: nfs-ssd-1
+      folder: n8n-cnpg
+
 n8n:
   db:
     type: postgresdb
@@ -59,6 +67,4 @@ cluster:
       secret:
         name: n8n-cnpg
     storage:
-      storageClass: nfs-ssd-1
-    annotations:
-      folder: n8n-cnpg
+      storageClass: truenas-iscsi-ssd-1

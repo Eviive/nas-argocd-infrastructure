@@ -5,6 +5,12 @@ base:
         - ReadWriteMany
       storageClassName: truenas-nfs-hdd-2-media
       size: 400Gi
+    - name: old
+      accessModes:
+        - ReadWriteOnce
+      size: 10Gi
+      storageClassName: nfs-ssd-1
+      folder: immich-cnpg
 
   ingressRoutes:
     - external: true
@@ -80,6 +86,4 @@ cluster:
       secret:
         name: immich-cnpg
     storage:
-      storageClass: nfs-ssd-1
-    annotations:
-      folder: immich-cnpg
+      storageClass: truenas-iscsi-ssd-1

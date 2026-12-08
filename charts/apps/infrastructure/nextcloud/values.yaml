@@ -8,6 +8,14 @@ base:
       dnsNames:
         - nextcloud.home.albertv.dev
 
+  pvcs:
+    - name: old
+      accessModes:
+        - ReadWriteOnce
+      size: 10Gi
+      storageClassName: nfs-ssd-1
+      folder: nextcloud-cnpg
+
 nextcloud:
   nextcloud:
     host: nextcloud.home.albertv.dev
@@ -76,6 +84,4 @@ cluster:
       secret:
         name: nextcloud-cnpg
     storage:
-      storageClass: nfs-ssd-1
-    annotations:
-      folder: nextcloud-cnpg
+      storageClass: truenas-iscsi-ssd-1
