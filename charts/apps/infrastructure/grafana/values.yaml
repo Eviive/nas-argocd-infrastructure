@@ -46,9 +46,7 @@ grafana:
     storageClassName: truenas-iscsi-ssd-1
 
   initChownData:
-    securityContext:
-      runAsUser: null
-      runAsNonRoot: null
+    enabled: false
 
   admin:
     existingSecret: grafana-admin
