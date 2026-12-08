@@ -45,26 +45,6 @@ base:
       literals:
         tenant_id: k8s-nas
 
-  pvcs:
-    - name: compactor
-      accessModes:
-        - ReadWriteOnce
-      size: 10Gi
-      storageClassName: nfs-ssd-1
-      folder: monitoring/mimir/compactor
-    - name: ingester
-      accessModes:
-        - ReadWriteOnce
-      size: 10Gi
-      storageClassName: nfs-ssd-1
-      folder: monitoring/mimir/ingester
-    - name: store-gateway
-      accessModes:
-        - ReadWriteOnce
-      size: 10Gi
-      storageClassName: nfs-ssd-1
-      folder: monitoring/mimir/store-gateway
-
 mimir-distributed:
   global:
     extraEnvFrom:

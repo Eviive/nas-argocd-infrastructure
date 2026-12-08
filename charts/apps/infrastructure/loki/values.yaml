@@ -1,12 +1,3 @@
-base:
-  pvcs:
-    - name: old
-      accessModes:
-        - ReadWriteOnce
-      size: 10Gi
-      storageClassName: nfs-ssd-1
-      folder: monitoring/loki
-
 loki:
   global:
     extraEnvFrom:

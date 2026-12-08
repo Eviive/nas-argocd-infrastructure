@@ -40,14 +40,6 @@ base:
         kube-state-metrics-rules.yaml: assets/kube-state-metrics/rules.yaml
         delete-rules.yaml: assets/delete-rules.yaml
 
-  pvcs:
-    - name: old
-      accessModes:
-        - ReadWriteOnce
-      size: 10Gi
-      storageClassName: nfs-ssd-1
-      folder: monitoring/grafana
-
 grafana:
   persistence:
     enabled: true
