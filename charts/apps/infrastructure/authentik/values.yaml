@@ -5,12 +5,6 @@ base:
         - ReadWriteOnce
       size: 1Gi
       storageClassName: truenas-iscsi-ssd-1
-    - name: old
-      accessModes:
-        - ReadWriteOnce
-      size: 10Gi
-      storageClassName: nfs-ssd-1
-      folder: authentik-cnpg
 
   ingressRoutes:
     - external: true
