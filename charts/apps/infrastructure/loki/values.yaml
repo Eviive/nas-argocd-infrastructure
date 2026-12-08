@@ -1,3 +1,12 @@
+base:
+  pvcs:
+    - name: old
+      accessModes:
+        - ReadWriteOnce
+      size: 10Gi
+      storageClassName: nfs-ssd-1
+      folder: monitoring/loki
+
 loki:
   global:
     extraEnvFrom:
@@ -35,9 +44,7 @@ loki:
     extraArgs:
       - -config.expand-env=true
     persistence:
-      storageClass: nfs-ssd-1
-      annotations:
-        folder: monitoring/loki
+      storageClass: truenas-iscsi-ssd-1
     extraEnvFrom:
       - secretRef:
           name: loki-s3

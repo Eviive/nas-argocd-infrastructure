@@ -45,6 +45,26 @@ base:
       literals:
         tenant_id: k8s-nas
 
+  pvcs:
+    - name: compactor
+      accessModes:
+        - ReadWriteOnce
+      size: 10Gi
+      storageClassName: nfs-ssd-1
+      folder: monitoring/mimir/compactor
+    - name: ingester
+      accessModes:
+        - ReadWriteOnce
+      size: 10Gi
+      storageClassName: nfs-ssd-1
+      folder: monitoring/mimir/ingester
+    - name: store-gateway
+      accessModes:
+        - ReadWriteOnce
+      size: 10Gi
+      storageClassName: nfs-ssd-1
+      folder: monitoring/mimir/store-gateway
+
 mimir-distributed:
   global:
     extraEnvFrom:
@@ -77,9 +97,7 @@ mimir-distributed:
       requests: null
       limits: null
     persistentVolume:
-      storageClass: nfs-ssd-1
-      annotations:
-        folder: monitoring/mimir/compactor
+      storageClass: truenas-iscsi-ssd-1
 
   ingester:
     replicas: 1
@@ -87,9 +105,7 @@ mimir-distributed:
       requests: null
       limits: null
     persistentVolume:
-      storageClass: nfs-ssd-1
-      annotations:
-        folder: monitoring/mimir/ingester
+      storageClass: truenas-iscsi-ssd-1
     zoneAwareReplication:
       enabled: false
 
@@ -136,9 +152,7 @@ mimir-distributed:
 
   kafka:
     persistence:
-      # TODO: can't add folder annotation to kafka pvc, will add it back when I deploy a kafka myself
-      enabled: false
-      # storageClassName: nfs-ssd-1
+      storageClassName: truenas-iscsi-ssd-1
     resources:
       requests: null
       limits: null
@@ -165,8 +179,6 @@ mimir-distributed:
       requests: null
       limits: null
     persistentVolume:
-      storageClass: nfs-ssd-1
-      annotations:
-        folder: monitoring/mimir/store-gateway
+      storageClass: truenas-iscsi-ssd-1
     zoneAwareReplication:
       enabled: false
