@@ -4,9 +4,9 @@ dependencies:
   version: 1.0.0
 - name: authentik
   repository: https://charts.goauthentik.io
-  version: 2026.11.0
+  version: 2026.11.1
 - name: cluster
   repository: https://cloudnative-pg.github.io/charts
   version: 0.9.0
-digest: sha256:06f2acbe026ae975fdd470d382405e83dd5e3e11412a1172d5d6a7551f3e1cdf
-generated: "2026-12-04T02:03:55.066759807Z"
+digest: sha256:b89b5782a3cbaa362e740fccac0b2c3fae0b23b37aa3600de7fd17c375923a4c
+generated: "2026-12-18T07:10:12.241383492Z"
