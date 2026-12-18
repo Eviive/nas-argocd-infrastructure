@@ -4,9 +4,9 @@ dependencies:
   version: 1.0.0
 - name: nextcloud
   repository: https://nextcloud.github.io/helm
-  version: 9.4.6
+  version: 9.4.7
 - name: cluster
   repository: https://cloudnative-pg.github.io/charts
   version: 0.9.0
-digest: sha256:80783ddaf27ebfbfbba14910ae2738bf6810f2530351831e34ed570430560916
-generated: "2026-11-26T11:05:06.564285679Z"
+digest: sha256:f3ef29b771ece4213494a93c0f892f24df6015759013f3cee08bad1161b91b56
+generated: "2026-12-18T13:55:31.237986761Z"
