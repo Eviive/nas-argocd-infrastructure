@@ -7,5 +7,5 @@ dependencies:
     version: 1.0.0
     repository: file://../../../base
   - name: traefik
-    version: 43.3.0
+    version: 43.3.1
     repository: https://traefik.github.io/charts
