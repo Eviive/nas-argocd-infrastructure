@@ -71,7 +71,7 @@ base:
         - name: jackett
           image:
             repository: linuxserver/jackett
-            tag: 0.25.188@sha256:3f5e99c63c09637e0eec16e2abbb604c342c82cc07ff2eb1a08b23b8433e3432
+            tag: 0.25.221@sha256:3ded5bff72ccb20efb1759a4ec2784efb8d86ae7d23a6884a859ea0f84e76756
           env:
             - name: PUID
               value: "1057"
