@@ -4,7 +4,7 @@ base:
         - name: radarr
           image:
             repository: linuxserver/radarr
-            tag: 7.0.3@sha256:07d984c203ea7f124d7382cf8155b3a84737f2d7877447259c9d20b69702d994
+            tag: 7.1.2@sha256:19c62708aa10459ab1a71261e0b3d4827f619a08a6b0d9b10deea854b587f25a
           env:
             - name: PUID
               value: "1057"
