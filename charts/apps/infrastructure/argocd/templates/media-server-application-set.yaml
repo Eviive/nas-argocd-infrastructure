@@ -14,6 +14,9 @@ spec:
         revision: HEAD
         files:
           - path: charts/apps/media-server/*/config.json
+  ignoreApplicationDifferences:
+    - jsonPointers:
+        - /spec/syncPolicy/automated
   templatePatch: |
     {{ `{{- if eq (default "false" (get . "autoSync") | toString) "true" }}` }}
     spec:
@@ -36,6 +39,15 @@ spec:
       destination:
         server: https://kubernetes.default.svc
         namespace: "{{ `{{ .name }}` }}"
+      ignoreDifferences:
+        - group: apps
+          kind: Deployment
+          jsonPointers:
+            - /spec/replicas
+        - group: apps
+          kind: StatefulSet
+          jsonPointers:
+            - /spec/replicas
       syncPolicy:
         syncOptions:
           - CreateNamespace=true
