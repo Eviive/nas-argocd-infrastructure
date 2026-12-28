@@ -31,6 +31,30 @@ base:
               value: 10.2.0.1
             - name: FIREWALL_INPUT_PORTS
               value: "8191,9117"
+          startupProbe:
+            exec:
+              command:
+                - /gluetun-entrypoint
+                - healthcheck
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 12
+          readinessProbe:
+            exec:
+              command:
+                - /gluetun-entrypoint
+                - healthcheck
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            exec:
+              command:
+                - /gluetun-entrypoint
+                - healthcheck
+            periodSeconds: 20
+            timeoutSeconds: 10
+            failureThreshold: 6
           securityContext:
             capabilities:
               add:

@@ -63,7 +63,7 @@ base:
                 - healthcheck
             periodSeconds: 20
             timeoutSeconds: 10
-            failureThreshold: 6 # 120s window lets Gluetun auto-heal transient VPN drops
+            failureThreshold: 6
           securityContext:
             capabilities:
               add:
