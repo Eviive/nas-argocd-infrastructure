@@ -4,5 +4,5 @@ type: application
 version: 1.0.0
 dependencies:
   - name: truenas-csi
-    version: 1.4.0
+    version: 1.5.0
     repository: https://raw.githubusercontent.com/truenas/truenas-csi/master/charts
