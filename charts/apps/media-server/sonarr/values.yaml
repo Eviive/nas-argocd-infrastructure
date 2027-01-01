@@ -67,7 +67,5 @@ base:
           services:
             - name: sonarr
               port: http
-          enableAuthentikMiddleware: true
-      authentikProxyProviderRouteMatch: Host(`sonarr.home.albertv.dev`)
       dnsNames:
         - sonarr.home.albertv.dev
