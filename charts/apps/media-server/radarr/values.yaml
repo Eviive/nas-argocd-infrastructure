@@ -67,7 +67,5 @@ base:
           services:
             - name: radarr
               port: http
-          enableAuthentikMiddleware: true
-      authentikProxyProviderRouteMatch: Host(`radarr.home.albertv.dev`)
       dnsNames:
         - radarr.home.albertv.dev
