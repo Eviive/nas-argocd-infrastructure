@@ -6,17 +6,14 @@
   ],
   "packageRules": [
     {
-      "matchDatasources": [
-        "github-digest"
+      "matchManagers": [
+        "github-actions"
       ],
-      "matchDepTypes": [
-        "action"
+      "matchUpdateTypes": [
+        "pin",
+        "pinDigest"
       ],
-      "matchDepNames": [
-        "actions/checkout",
-        "azure/setup-helm"
-      ],
-      "pinDigests": false
+      "enabled": false
     },
     {
       "matchDatasources": [
