@@ -13,7 +13,8 @@
         "action"
       ],
       "matchDepNames": [
-        "eviive/actions"
+        "actions/checkout",
+        "azure/setup-helm"
       ],
       "pinDigests": false
     },
