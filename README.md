@@ -21,12 +21,12 @@ This repository contains the configuration for the infrastructure supporting my 
 | MetalLB                  | GitHub   |
 | Mimir                    | Helm     |
 | nginx                    | Docker   |
-| Monitoring               | Helm     |
+| k8s-monitoring               | Helm     |
 | n8n                      | Helm     |
 | Nextcloud                | Helm     |
 | Prometheus Operator CRDs | Helm     |
-| Traefik                  | Helm     |
 | Redis                    | Helm     |
+| Traefik                  | Helm     |
 | TrueNAS CSI              | Helm     |
 
 ### Media Server
@@ -35,14 +35,21 @@ This repository contains the configuration for the infrastructure supporting my 
 |--------------|----------|
 | Bazarr       | Docker   |
 | Jackett      | Docker   |
-| Jellyfin     | Docker   |
-| Jellyseerr   | Docker   |
 | Gluetun      | Docker   |
 | FlareSolverr | Docker   |
+| Jellyfin     | Docker   |
+| Jellyseerr   | Docker   |
 | qBittorrent  | Docker   |
 | Radarr       | Docker   |
 | Scraparr     | Docker   |
 | Sonarr       | Docker   |
+
+### Apps
+
+| Name      | Provider |
+|-----------|----------|
+| Portfolio | Docker   |
+| Projects  | Docker   |
 
 ## Installation
 
