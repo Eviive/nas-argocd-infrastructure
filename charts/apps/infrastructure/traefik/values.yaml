@@ -140,8 +140,10 @@ traefik:
       metallb.io/loadBalancerIPs: 192.168.1.201
     additionalServices:
       ext:
+        annotations:
+          metallb.io/loadBalancerIPs: 192.168.1.202
         spec:
-            type: ClusterIP
+          type: LoadBalancer
 
   providers:
     kubernetesCRD:
