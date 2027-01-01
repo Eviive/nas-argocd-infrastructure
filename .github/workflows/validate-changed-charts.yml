@@ -1,0 +1,99 @@
+name: Validate changed Helm charts
+
+on:
+  pull_request:
+    paths:
+      - 'charts/**'
+
+permissions:
+  contents: read
+
+jobs:
+  detect-charts:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.changed-charts.outputs.matrix }}
+      has_charts: ${{ steps.changed-charts.outputs.has_charts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: changed-charts
+        name: Find changed charts
+        shell: bash
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          base_sha="$PR_BASE_SHA"
+          head_sha="$PR_HEAD_SHA"
+
+          if [[ "$base_sha" =~ ^0+$ ]]; then
+            mapfile -d '' changed_files < <(git ls-tree -r --name-only -z "$head_sha")
+          else
+            mapfile -d '' changed_files < <(git diff --name-only -z "$base_sha" "$head_sha")
+          fi
+
+          chart_dirs=()
+          base_changed=false
+          for file in "${changed_files[@]}"; do
+            if [[ "$file" == charts/base/* ]]; then
+              base_changed=true
+            fi
+
+            if [[ "$file" =~ ^charts/apps/([^/]+)/([^/]+)/ ]]; then
+              chart="charts/apps/${BASH_REMATCH[1]}/${BASH_REMATCH[2]}"
+              if [[ -f "$chart/Chart.yaml" ]]; then
+                chart_dirs+=("$chart")
+              fi
+            fi
+          done
+
+          if [[ "$base_changed" == true ]]; then
+            while IFS= read -r -d '' chart_yaml; do
+              if grep -Eq '^[[:space:]]*-[[:space:]]+name:[[:space:]]*base([[:space:]]|$)' "$chart_yaml"; then
+                chart_dirs+=("${chart_yaml%/Chart.yaml}")
+              fi
+            done < <(find charts/apps -type f -name Chart.yaml -print0)
+          fi
+
+          mapfile -t chart_dirs < <(printf '%s\n' "${chart_dirs[@]}" | sort -u)
+          matrix="$(printf '%s\n' "${chart_dirs[@]}" | jq -R -s -c 'split("\n") | map(select(length > 0))')"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+          if [[ "$matrix" == '[]' ]]; then
+            echo 'has_charts=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'has_charts=true' >> "$GITHUB_OUTPUT"
+          fi
+
+  validate:
+    needs: detect-charts
+    if: needs.detect-charts.outputs.has_charts == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chart: ${{ fromJSON(needs.detect-charts.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.17.3
+
+      - name: Build chart dependencies
+        env:
+          CHART: ${{ matrix.chart }}
+        run: helm dependency build "$CHART"
+
+      - name: Lint chart
+        env:
+          CHART: ${{ matrix.chart }}
+        run: helm lint "$CHART"
+
+      - name: Render chart
+        env:
+          CHART: ${{ matrix.chart }}
+        run: helm template ci "$CHART"
