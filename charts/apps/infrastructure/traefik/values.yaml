@@ -129,8 +129,7 @@ traefik:
       protocol: TCP
       forwardedHeaders:
         trustedIPs:
-          - "127.0.0.1/32"
-          - "10.244.0.0/16"
+          - "192.168.1.104/32"
       transport:
         respondingTimeouts:
           readTimeout: 300
