@@ -4,7 +4,7 @@ base:
         - name: sonarr
           image:
             repository: linuxserver/sonarr
-            tag: develop-version-5.0.0.3250@sha256:d2f201d1e72085016165923a1b09ef9f2be2581245fe182347b192e7a47282ab
+            tag: develop-version-5.0.0.3250@sha256:9b5af0166e08320be313d340bf30154c4d9f08f09a071afba261f8c3c102e551
           env:
           - name: PUID
             value: "1057"
